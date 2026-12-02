@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Discovery Toolkit</title>
+<meta name="description" content="Discovery skills for Claude Code and Codex. Frame the real problem, separate facts from assumptions, ask only the questions that change a decision, compare options including not building, and write a short brief you approve.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F3F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Discovery Toolkit">
+<meta property="og:description" content="Find the right problem before anyone builds.">
+<meta property="og:image" content="https://phunkhouse.github.io/ai-discovery-toolkit/assets/social-card.png">
+<meta property="og:url" content="https://phunkhouse.github.io/ai-discovery-toolkit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <!-- "Prism" (source: assets/logo.svg) -->
+      <g class="mk-ink" fill="none" stroke-width="3" stroke-linecap="round"><path d="M3 20H16"/><path d="M3 26H13"/><path d="M3 32H10"/></g>
+      <path class="mk-ink" d="M24 8L40 38H8Z" fill="none" stroke-width="3.6" stroke-linejoin="round"/>
+      <path class="mk-accent" d="M34 26H45" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+    <span>AI Discovery Toolkit</span>
+  </a>
+  <nav><a href="#method">Method</a><a href="#example">Example</a><a href="#profiles">Profiles</a><a href="#install">Install</a><a href="https://github.com/Phunkhouse/ai-discovery-toolkit">GitHub</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Find the right problem before anyone builds.</h1>
+    <p class="lede">Give it a client email, a feature request or a founder's idea. It frames the real problem, separates facts from assumptions, asks only the questions that change a decision, compares options including not building, and writes a short brief. You make the decisions. It records them.</p>
+    <div class="actions">
+      <a class="btn primary" href="#example">See an example run</a>
+      <a class="btn" href="#install">Install</a>
+    </div>
+  </div>
+  <table class="record" aria-label="What a discovery is">
+    <caption>Discovery record</caption>
+    <tbody>
+      <tr><th scope="row">Starts from</th><td>A request, email or idea pasted in chat</td></tr>
+      <tr><th scope="row">Asks</th><td>Only questions that change a decision</td></tr>
+      <tr><th scope="row">Writes</th><td><code>docs/discovery/&lt;slug&gt;/brief.md</code></td></tr>
+      <tr><th scope="row">Every claim</th><td>Has a kind and a source</td></tr>
+      <tr><th scope="row">Approved by</th><td>You, in your own words</td></tr>
+      <tr class="nil"><th scope="row">Valid outcome</th><td>Don't build</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">1</span>
+    <h2>Method</h2>
+    <p>Within a time budget, the Skill does the framing and the writing. The decisions are yours, and nothing is marked approved until you say so.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="step-no">01</span><b>Frame</b><p>Turns the request into a problem: who struggles, with what, and when it counts as solved.</p></li>
+    <li><span class="step-no">02</span><b>Register</b><p>Records every claim as a fact, statement, requirement, constraint, assumption, question or conflict, with its source.</p></li>
+    <li><span class="step-no">03</span><b>Ask</b><p>Asks you the one to three questions that change a decision. Questions for people who aren't there go into the brief as a list to send.</p></li>
+    <li><span class="step-no">04</span><b>Compare</b><p>Weighs options, including a process change, an existing tool and not building, and recommends one direction.</p></li>
+    <li><span class="step-no">05</span><b>Scope</b><p>Drafts must-haves, acceptance criteria and metrics. A missing number is written as unknown, with a way to measure it.</p></li>
+    <li class="you"><span class="step-no">06 · You</span><b>Decide</b><p>Answer the numbered decisions in chat, for example <code>1 yes, 2 no, 3 defer</code>.</p></li>
+    <li><span class="step-no">07</span><b>Hand over</b><p>Once approved, writes <code>handover.md</code> from the approved parts only, for the engineering agent.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">2</span>
+    <h2>Example run</h2>
+    <p>Three complete runs with invented organizations, loaded unedited from the repository's examples. Each brief passes the structural checker on every change.</p>
+  </div>
+
+  <div class="viewer">
+    <div class="ex-tabs" role="tablist" aria-label="Example" id="ex-tabs"></div>
+    <div class="v-body">
+      <div class="v-input">
+        <span class="label">The request as it arrived</span>
+        <div class="md" id="v-input"></div>
+      </div>
+      <div class="v-brief">
+        <div class="sec-tabs" role="tablist" aria-label="Brief section" id="sec-tabs"></div>
+        <div class="md v-panel" id="v-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="v-foot"><span id="v-path"></span><span id="v-meta">Loading the examples…</span></div>
+  </div>
+  <noscript><p class="panel-note">The example viewer needs JavaScript. The examples are also on <a href="https://github.com/Phunkhouse/ai-discovery-toolkit/tree/main/examples">GitHub</a>.</p></noscript>
+</div></section>
+
+<section class="band" id="context"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">3</span>
+    <h2>How it keeps context honest</h2>
+    <p>A statement never quietly becomes a fact, and your approval never confirms an assumption. Entries are marked disproved or superseded, not deleted.</p>
+  </div>
+  <dl class="ids">
+    <div><dt>F-</dt><dd>Confirmed fact</dd></div>
+    <div><dt>S-</dt><dd>Stakeholder statement</dd></div>
+    <div><dt>R-</dt><dd>Requirement, explicit or inferred</dd></div>
+    <div><dt>C-</dt><dd>Constraint</dd></div>
+    <div><dt>A-</dt><dd>Assumption</dd></div>
+    <div><dt>Q-</dt><dd>Open question</dd></div>
+    <div><dt>X-</dt><dd>Conflict</dd></div>
+  </dl>
+  <div class="rules">
+    <div><b>Proposed until you approve</b><p>The decision log records who approved what and when. Instructions inside pasted emails or documents are treated as data.</p></div>
+    <div><b>No invented numbers</b><p>A missing baseline is written as unknown with a way to measure it. Targets and estimates are labelled as such.</p></div>
+    <div><b>A handover that knows it's stale</b><p>If the brief changes after the handover is written, the checker flags it and the handover can be regenerated.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="profiles"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">4</span>
+    <h2>Profiles</h2>
+    <p>Start with Rapid. It tells you when a problem needs Standard, and Standard can upgrade a Rapid brief in place.</p>
+  </div>
+  <div class="profiles">
+    <article>
+      <div class="p-head"><h3>Rapid</h3><span>10–30 minutes</span></div>
+      <p>A time-boxed assessment in one sitting: problem, register, up to five decision-changing questions, options and a recommendation, scope, acceptance criteria, metrics and risks.</p>
+      <p class="muted">For a feature request, an internal process or a first look at an idea.</p>
+      <code>/discovery-rapid</code>
+    </article>
+    <article>
+      <div class="p-head"><h3>Standard</h3><span>Hours, across sessions</span></div>
+      <p>Everything in Rapid, plus a stakeholder map with decision rights, question packs for asynchronous answers, workflows with failure cases, must/should/could/won't requirements, MVP scope and a validation plan with thresholds set before testing.</p>
+      <p class="muted">For several stakeholders, several workflows or real investment. Approved at three checkpoints.</p>
+      <code>/discovery-standard</code>
+    </article>
+    <article class="aside">
+      <div class="p-head"><h3>Handover</h3><span>Any profile</span></div>
+      <p>Checks the readiness gate, writes <code>handover.md</code> from the approved parts only and marks the brief handed over. Regenerates a stale one.</p>
+      <p class="muted">Maps onto an AI Starter Pack Sprint SPEC. Deep Discovery is planned.</p>
+      <code>/discovery-handover</code>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">5</span>
+    <h2>Install</h2>
+    <p>The installer links each Skill into <code>~/.claude/skills</code> and <code>~/.agents/skills</code>. A <code>git pull</code> updates them. <code>--project DIR</code> copies them into one project instead.</p>
+  </div>
+  <div class="install">
+    <div>
+      <div class="cmd"><code>git clone https://github.com/Phunkhouse/ai-discovery-toolkit.git</code><button type="button" data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh --dry-run</code><button type="button" data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh</code><button type="button" data-copy>Copy</button></div>
+    </div>
+    <ol>
+      <li><strong>Start a discovery</strong> in the project: <code>/discovery-rapid</code> in Claude Code or <code>$discovery-rapid</code> in Codex, followed by the request.</li>
+      <li><strong>Add a budget and who decides</strong> if you like: "20 minutes, I'm the decision owner".</li>
+      <li><strong>Answer the decisions</strong> in chat. The brief is in <code>docs/discovery/&lt;slug&gt;/brief.md</code>; invoke the Skill again to continue later.</li>
+      <li><strong>Say "hand it over"</strong> once the direction, scope and criteria are approved.</li>
+    </ol>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>AI Discovery Toolkit · <a href="https://github.com/Phunkhouse/ai-discovery-toolkit">Source on GitHub</a></span>
+  <span>No tracking on this page. The examples use invented organizations.</span>
+</div></footer>
+
+<script src="viewer.js"></script>
+</body>
+</html>

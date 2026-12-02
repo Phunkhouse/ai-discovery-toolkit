@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <!-- Source for apple-touch-icon.png and favicon-32.png.
+       iOS needs an opaque square and rounds the corners itself, so no transparency and no own radius. -->
+  <rect width="180" height="180" fill="#13151D"/>
+  <g transform="translate(30 30) scale(2.5)">
+    <g fill="none" stroke="#E8EAF0" stroke-width="3.4" stroke-linecap="round">
+      <path d="M3 20H16"/><path d="M3 26H13"/><path d="M3 32H10"/>
+    </g>
+    <path d="M24 8L40 38H8Z" fill="none" stroke="#E8EAF0" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M34 26H45" fill="none" stroke="#8FA5FF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

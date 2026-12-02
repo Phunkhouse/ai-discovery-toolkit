@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- The Prism mark cut for 16 px: two inputs instead of three, heavier strokes, a longer output line. -->
+  <style>
+    .ink { stroke: #16181F; } .accent { stroke: #2F4FD0; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #E8EAF0; } .accent { stroke: #8FA5FF; } }
+  </style>
+  <g class="ink" fill="none" stroke-width="4.2" stroke-linecap="round">
+    <path d="M3 19H15"/><path d="M3 31H10"/>
+  </g>
+  <path class="ink" d="M24 6L42 40H6Z" fill="none" stroke-width="5" stroke-linejoin="round"/>
+  <path class="accent" d="M34.5 24.5H46" fill="none" stroke-width="5.2" stroke-linecap="round"/>
+</svg>

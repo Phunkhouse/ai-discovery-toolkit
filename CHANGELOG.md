@@ -2,6 +2,7 @@
 
 ## Unreleased (v0.2)
 
+- **Project site** on GitHub Pages: what the toolkit does, the method, the ID kinds, the profiles and the install steps, with a viewer that loads the worked examples' input, brief sections and handover from the repository. New Prism logo, favicon and social card. `scripts/build-site.sh` builds it, `validate.sh` checks the build and `.github/workflows/pages.yml` deploys it from `main`.
 - **Project-local install:** `./scripts/install.sh --project DIR` copies the Skills into a project's `.claude/skills` and `.agents/skills` with a marker naming the toolkit commit; reruns update only those copies and `--uninstall` removes only them. Covered by `scripts/test-install.sh`, run by `validate.sh`.
 - Ecosystem: the Starter Pack `discovery` recipe (Phunkhouse/ai-starter-pack#21) and the audit-context pointer (Phunkhouse/ai-audit-toolkit#23) are in place; `docs/ecosystem.md` records them.
 - Rules: a system, dataset or capability the inputs do not mention is treated as an assumption wherever an option, requirement or criterion depends on it (found in eval scenario 01).
