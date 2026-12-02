@@ -12,6 +12,7 @@ This repository is a toolkit, not an application: Skills, references, templates 
 - `bash shared/scripts/check-brief.sh [--template] <brief.md>` — the structural check the Skill runs on a brief (and its handover).
 - `./scripts/install.sh [--project DIR] [--dry-run] [--claude-only | --codex-only] [--uninstall]` — links the Skills into `~/.claude/skills` and `~/.agents/skills`, or with `--project` copies them into that project's `.claude/skills` and `.agents/skills` with a `.discovery-toolkit-copy` marker. Do not run it without `--dry-run` unless the user asks.
 - `./scripts/test-install.sh` — the installer's regression cases, in temporary directories only.
+- `./scripts/build-site.sh [OUT]` — builds the GitHub Pages site from `site/` and the worked examples into `_site/` (or `OUT`) and fails on a missing local file or example; `validate.sh` runs it. `.github/workflows/pages.yml` deploys it from `main`.
 - `evals/run.sh [--model M] [--no-grade] [--keep] [scenario …]` — behavioral scenarios, run headlessly and graded against their rubrics. Costs model usage; run only when the user asks or before releasing a change to the Skill's instructions, and say so.
 
 Bash and standard Unix tools only; no package dependencies. When adding or changing a script, update this section.

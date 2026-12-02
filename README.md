@@ -1,4 +1,8 @@
+<img src="site/assets/logo.svg" alt="" width="56" height="56">
+
 # AI Discovery Toolkit
+
+Site and example viewer: <https://phunkhouse.github.io/ai-discovery-toolkit/>
 
 Structured product discovery with Claude Code and Codex. It helps answer one question before anything is built: **are we solving the right problem, for the right people, in the right way?**
 
@@ -93,9 +97,12 @@ More in the [specification](docs/SPEC.md).
 | `skills/discovery-handover/` | `SKILL.md` (handover procedure), `shared.txt`, and generated copies of the shared files it lists |
 | `examples/` | Two worked examples with synthetic data |
 | `evals/` | Behavioral scenarios and a headless runner with rubric grading |
-| `scripts/` | `install.sh`, `sync-shared.sh`, `validate.sh`, checker regression cases |
+| `scripts/` | `install.sh`, `sync-shared.sh`, `validate.sh`, `build-site.sh`, checker regression cases |
+| `site/` | The [project site](https://phunkhouse.github.io/ai-discovery-toolkit/), with a viewer for the worked examples |
 | `docs/` | Specification, ecosystem and handover contract, roadmap, decision records |
 
 ## Development
 
 Run `./scripts/validate.sh` after any change; CI runs it on pull requests and pushes to `main`. Run the behavioral evals (`evals/run.sh`) before and after changing the Skill's instructions. Contributor and agent rules are in [AGENTS.md](AGENTS.md).
+
+The site in `site/` has no build step, framework, external fonts, analytics or other third-party requests. `./scripts/build-site.sh` copies it and the worked examples into `_site/` and checks its local files; preview with `python3 -m http.server -d _site 8000`. `.github/workflows/pages.yml` deploys it on pushes to `main` that touch the site or the examples, so the viewer always shows the current briefs. Keep the profiles and install steps in step with this README. Icons and the social card are drawn as SVG in `site/assets/`; re-render their PNGs when an SVG changes.

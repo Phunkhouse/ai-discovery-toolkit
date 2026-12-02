@@ -77,7 +77,12 @@ for scenario in "$repo_dir"/evals/scenarios/*.md; do
   grep -q '^## Rubric' "$scenario" || fail "Scenario without '## Rubric': $scenario"
 done
 
-printf 'Validated %s Skill(s), Markdown links, script syntax, the brief checker, examples and eval scenarios.\n' "$count"
+# The project site builds, with every file it references and every example it loads.
+site_tmp="$(mktemp -d)"
+trap 'rm -rf -- "$site_tmp"' EXIT
+bash "$script_dir/build-site.sh" "$site_tmp/site" >/dev/null || fail "The site does not build: ./scripts/build-site.sh"
+
+printf 'Validated %s Skill(s), Markdown links, script syntax, the brief checker, examples, eval scenarios and the site build.\n' "$count"
 if git -C "$repo_dir" rev-parse --verify HEAD >/dev/null 2>&1; then
   printf 'Toolkit commit: %s\n' "$(git -C "$repo_dir" rev-parse HEAD)"
   if [[ -n "$(git -C "$repo_dir" status --porcelain --untracked-files=normal)" ]]; then
